@@ -1,0 +1,33 @@
+{
+  "description": "Original, manually authored educational engineering snippets; synthetic evaluation corpus, not a public benchmark.",
+  "documents": [
+    {"id":"solar","text":"Photovoltaic modules turn sunlight into electricity. Soiling, partial shading and elevated cell temperature reduce solar power output. Maximum power point tracking optimizes electrical operating voltage."},
+    {"id":"wind","text":"Wind turbine blades extract kinetic energy from moving air. Pitch control changes blade angle to regulate rotor speed and power during strong winds."},
+    {"id":"robot","text":"Indoor mobile robots combine wheel odometry and inertial measurements for localization. Magnetic field maps offer additional observations in GPS-denied corridors. Sensor fusion corrects accumulated pose drift."},
+    {"id":"battery","text":"Lithium-ion battery state of charge estimates remaining electrical capacity. State of health tracks long-term degradation. A Kalman filter can combine voltage measurements and battery dynamics."},
+    {"id":"water","text":"Water quality monitoring measures pH, dissolved oxygen, turbidity and conductivity. Turbidity measures suspended particles that reduce water clarity."},
+    {"id":"traffic","text":"Object detection locates vehicles in video frames. Multi-object tracking assigns persistent identifiers and counts vehicles crossing a virtual line."},
+    {"id":"sql","text":"A relational database stores structured records in tables. SQL JOIN combines rows using related keys; GROUP BY aggregates data by category."},
+    {"id":"rag","text":"Retrieval augmented generation first selects relevant passages and provides them to a language model as evidence. Source citations permit an audit of the answer."},
+    {"id":"clip","text":"Contrastive language image pretraining aligns images and matching captions in a common embedding space. A shared vector space enables cross-modal retrieval using cosine similarity."},
+    {"id":"bm25","text":"BM25 is a probabilistic lexical ranking method. It rewards matching rare query terms, saturates term frequency and normalizes document length."},
+    {"id":"concrete","text":"The carbon footprint of concrete depends on cement, aggregate, transport and production. Substituting supplementary cementitious materials may reduce embodied emissions."},
+    {"id":"pump","text":"A centrifugal pump transfers fluid by increasing pressure through a rotating impeller. Cavitation occurs when local pressure falls below the liquid vapor pressure."}
+  ],
+  "queries": [
+    {"query":"pitch control blade angle","relevant":["wind"]},
+    {"query":"magnetic map GPS denied localization","relevant":["robot"]},
+    {"query":"estimate battery charge with Kalman filter","relevant":["battery"]},
+    {"query":"suspended particles water turbidity","relevant":["water"]},
+    {"query":"count cars across a virtual line","relevant":["traffic"]},
+    {"query":"GROUP BY and tables","relevant":["sql"]},
+    {"query":"grounded language model answer with evidence citations","relevant":["rag"]},
+    {"query":"contrastive matching captions and pictures","relevant":["clip"]},
+    {"query":"rare term frequency length normalization","relevant":["bm25"]},
+    {"query":"embodied emissions cement material","relevant":["concrete"]},
+    {"query":"impeller vapor pressure cavitation","relevant":["pump"]},
+    {"query":"sunlight electrical conversion solar modules","relevant":["solar"]},
+    {"query":"energy generation wind and photovoltaic","relevant":["solar","wind"]},
+    {"query":"Kalman and sensor fusion for localization and battery","relevant":["robot","battery"]}
+  ]
+}

@@ -7,14 +7,16 @@ import requests
 import streamlit as st
 
 st.set_page_config(page_title="Multimodal Search & RAG", layout="wide")
-st.title("🔎 Multimodal Semantic Search, Recommendation & RAG")
-st.caption("Upload PDFs and images, find related content across modalities, and chat with cited PDF sources.")
+st.title("🔎 Multimodal Information Retrieval Using Deep Learning and RAG")
+st.caption("Upload PDFs, CSV tables and images; compare retrieval strategies and inspect source citations.")
 
 API_URL = st.sidebar.text_input(
     "FastAPI server URL", os.getenv("API_URL", "http://127.0.0.1:8000")
 ).rstrip("/")
 top_k = st.sidebar.slider("Top-K results", 1, 15, 5)
-st.sidebar.info("PDF text: MiniLM. Images and cross-modal similarity: CLIP. Storage: FAISS + SQLite.")
+method = st.sidebar.selectbox("Text retrieval strategy", ["hybrid", "dense", "sparse"])
+rerank = st.sidebar.checkbox("Cross-encoder reranking (text results only)", value=False)
+st.sidebar.info("MiniLM + BM25 for text; CLIP + caption BM25 for images. RRF combines ranks.")
 if "session_id" not in st.session_state:
     st.session_state.session_id = uuid.uuid4().hex
 if "conversation" not in st.session_state:
@@ -34,7 +36,7 @@ def request_json(method, route, **kwargs):
         return None
 
 
-def render_results(items):
+def render_results(items, scope="search"):
     if not items:
         st.info("No matching indexed content yet.")
         return
@@ -44,15 +46,19 @@ def render_results(items):
             with left:
                 st.markdown(
                     f"**{hit.get('source_file', 'Unknown')}** — {hit.get('kind')} "
-                    + (f"— page {hit['page']}" if hit.get("page") else "")
+                    + (f"— page {hit['page']}" if hit.get("page") else f"— row {hit['row']}" if hit.get("row") else "")
                 )
                 st.caption(
-                    f"ID: {hit['id']} | cosine score: {hit.get('score', 0):.3f} "
+                    f"ID: {hit['id']} | channel score: {hit.get('score', 0):.3f} "
                     f"| space: {hit.get('embedding_space')}"
                 )
+                if hit.get("retrieval_channels"):
+                    st.caption("Rank fusion: "+", ".join(f"{k} #{v['rank']}" for k,v in hit["retrieval_channels"].items()))
+                if "rerank_score" in hit:
+                    st.caption(f"Cross-encoder score: {hit['rerank_score']:.3f}")
                 if hit.get("text"):
                     st.write(hit["text"][:650])
-                if st.button("Recommend similar", key=f"rec_{idx}_{hit['id']}"):
+                if st.button("Recommend similar", key=f"rec_{scope}_{idx}_{hit['id']}"):
                     result = request_json("GET", "/recommend/" + quote(hit["id"], safe=""),
                                           params={"top_k": top_k})
                     if result is not None:
@@ -76,7 +82,7 @@ except (requests.exceptions.RequestException, ValueError, KeyError):
     st.sidebar.warning("FastAPI server not available. Start it before using the UI.")
 
 tab_ingest, tab_search, tab_image, tab_chat = st.tabs(
-    ["📥 Ingest files", "🔍 Text search", "🖼️ Search by image", "💬 PDF RAG chat"]
+    ["Ingest files", "Text search", "Search by image", "Grounded RAG chat"]
 )
 
 with tab_ingest:
@@ -90,6 +96,12 @@ with tab_ingest:
             )
             if result is not None:
                 st.success(f"{file.name}: {result['chunks_added']} new text chunks")
+    tables = st.file_uploader("CSV tables (UTF-8)", type=["csv"], accept_multiple_files=True, key="csvs")
+    if st.button("Index selected CSV tables"):
+        for file in tables or []:
+            result=request_json("POST", "/documents/csv", files={"file":(file.name,file.getvalue(),"text/csv")})
+            if result is not None:
+                st.success(f"{file.name}: {result['chunks_added']} new table rows")
     images = st.file_uploader(
         "Image files", type=["png", "jpg", "jpeg", "webp"],
         accept_multiple_files=True, key="images"
@@ -113,14 +125,14 @@ with tab_search:
         submitted = st.form_submit_button("Search")
     if submitted:
         result = request_json("POST", "/search/text",
-                              json={"query": query, "top_k": top_k, "modality": modality})
+                              json={"query": query, "top_k": top_k, "modality": modality, "method": method, "rerank": rerank and modality=="text"})
         if result is not None:
             st.session_state.text_results = result["results"]
             st.session_state.recommendations = []
-    render_results(st.session_state.get("text_results", []))
+    render_results(st.session_state.get("text_results", []), "text")
     if st.session_state.get("recommendations"):
         st.subheader("Similar recommendations")
-        render_results(st.session_state.recommendations)
+        render_results(st.session_state.recommendations, "recommend")
 
 with tab_image:
     st.subheader("Image → similar images or PDF text")
@@ -136,10 +148,10 @@ with tab_image:
         )
         if result is not None:
             st.session_state.image_results = result["results"]
-    render_results(st.session_state.get("image_results", []))
+    render_results(st.session_state.get("image_results", []), "image")
 
 with tab_chat:
-    st.subheader("Conversation grounded in indexed PDFs")
+    st.subheader("Conversation grounded in indexed PDFs and tables")
     st.caption(f"Session: {st.session_state.session_id}")
     if st.button("Clear this conversation"):
         request_json("DELETE", "/sessions/" + st.session_state.session_id)
@@ -147,16 +159,16 @@ with tab_chat:
     for message in st.session_state.conversation:
         with st.chat_message(message["role"]):
             st.write(message["content"])
-    question = st.chat_input("Ask a question about your indexed PDF documents")
+    question = st.chat_input("Ask about your indexed documents and tables")
     if question:
         st.session_state.conversation.append({"role": "user", "content": question})
         result = request_json("POST", "/chat", json={
-            "question": question, "session_id": st.session_state.session_id, "top_k": top_k
+            "question": question, "session_id": st.session_state.session_id, "top_k": top_k, "method": method, "rerank": rerank
         })
         if result is not None:
             answer = result["answer"]
             source_lines = [
-                f"{h['source_file']} p.{h['page']} (score {h['score']:.2f})"
+                f"[{h['citation_id']}] {h['reference']}"
                 for h in result.get("sources", [])
             ]
             if source_lines:

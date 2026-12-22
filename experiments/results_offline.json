@@ -1,0 +1,792 @@
+{
+  "dataset": "Original, manually authored educational engineering snippets; synthetic evaluation corpus, not a public benchmark.",
+  "documents": 12,
+  "queries": 14,
+  "k": 3,
+  "embedding_model": "non-neural char-trigram hash proxy",
+  "reranker": null,
+  "warning": "Synthetic text-only benchmark. Citation ID validity does not measure semantic faithfulness; latency is local. No CLIP or generated-answer quality claim.",
+  "summary": {
+    "dense": {
+      "recall": 0.9643,
+      "precision": 0.3571,
+      "mrr": 0.9643,
+      "ndcg": 0.9562,
+      "hit": 1.0,
+      "extractive_citation_ids_valid": 1.0,
+      "median_latency_ms": 0.863
+    },
+    "bm25": {
+      "recall": 1.0,
+      "precision": 0.381,
+      "mrr": 1.0,
+      "ndcg": 0.9943,
+      "hit": 1.0,
+      "extractive_citation_ids_valid": 1.0,
+      "median_latency_ms": 0.049
+    },
+    "hybrid": {
+      "recall": 1.0,
+      "precision": 0.381,
+      "mrr": 1.0,
+      "ndcg": 0.9943,
+      "hit": 1.0,
+      "extractive_citation_ids_valid": 1.0,
+      "median_latency_ms": 0.174
+    }
+  },
+  "records": {
+    "dense": [
+      {
+        "query": "pitch control blade angle",
+        "relevant": [
+          "wind"
+        ],
+        "retrieved": [
+          "wind",
+          "rag",
+          "robot"
+        ],
+        "recall": 1.0,
+        "precision": 0.3333333333333333,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "hit": 1,
+        "latency_ms": 10.910885000157577,
+        "extractive_citation_ids_valid": true
+      },
+      {
+        "query": "magnetic map GPS denied localization",
+        "relevant": [
+          "robot"
+        ],
+        "retrieved": [
+          "robot",
+          "concrete",
+          "solar"
+        ],
+        "recall": 1.0,
+        "precision": 0.3333333333333333,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "hit": 1,
+        "latency_ms": 1.8972590000885248,
+        "extractive_citation_ids_valid": true
+      },
+      {
+        "query": "estimate battery charge with Kalman filter",
+        "relevant": [
+          "battery"
+        ],
+        "retrieved": [
+          "battery",
+          "bm25",
+          "concrete"
+        ],
+        "recall": 1.0,
+        "precision": 0.3333333333333333,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "hit": 1,
+        "latency_ms": 0.20300999995015445,
+        "extractive_citation_ids_valid": true
+      },
+      {
+        "query": "suspended particles water turbidity",
+        "relevant": [
+          "water"
+        ],
+        "retrieved": [
+          "water",
+          "solar",
+          "traffic"
+        ],
+        "recall": 1.0,
+        "precision": 0.3333333333333333,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "hit": 1,
+        "latency_ms": 0.08760399987295386,
+        "extractive_citation_ids_valid": true
+      },
+      {
+        "query": "count cars across a virtual line",
+        "relevant": [
+          "traffic"
+        ],
+        "retrieved": [
+          "traffic",
+          "clip",
+          "robot"
+        ],
+        "recall": 1.0,
+        "precision": 0.3333333333333333,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "hit": 1,
+        "latency_ms": 0.0799389999883715,
+        "extractive_citation_ids_valid": true
+      },
+      {
+        "query": "GROUP BY and tables",
+        "relevant": [
+          "sql"
+        ],
+        "retrieved": [
+          "sql",
+          "clip",
+          "bm25"
+        ],
+        "recall": 1.0,
+        "precision": 0.3333333333333333,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "hit": 1,
+        "latency_ms": 3.481963000012911,
+        "extractive_citation_ids_valid": true
+      },
+      {
+        "query": "grounded language model answer with evidence citations",
+        "relevant": [
+          "rag"
+        ],
+        "retrieved": [
+          "rag",
+          "clip",
+          "concrete"
+        ],
+        "recall": 1.0,
+        "precision": 0.3333333333333333,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "hit": 1,
+        "latency_ms": 0.11331300038364134,
+        "extractive_citation_ids_valid": true
+      },
+      {
+        "query": "contrastive matching captions and pictures",
+        "relevant": [
+          "clip"
+        ],
+        "retrieved": [
+          "clip",
+          "wind",
+          "concrete"
+        ],
+        "recall": 1.0,
+        "precision": 0.3333333333333333,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "hit": 1,
+        "latency_ms": 0.10518700037209783,
+        "extractive_citation_ids_valid": true
+      },
+      {
+        "query": "rare term frequency length normalization",
+        "relevant": [
+          "bm25"
+        ],
+        "retrieved": [
+          "bm25",
+          "battery",
+          "rag"
+        ],
+        "recall": 1.0,
+        "precision": 0.3333333333333333,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "hit": 1,
+        "latency_ms": 6.93920399999115,
+        "extractive_citation_ids_valid": true
+      },
+      {
+        "query": "embodied emissions cement material",
+        "relevant": [
+          "concrete"
+        ],
+        "retrieved": [
+          "concrete",
+          "robot",
+          "battery"
+        ],
+        "recall": 1.0,
+        "precision": 0.3333333333333333,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "hit": 1,
+        "latency_ms": 0.16412699960710597,
+        "extractive_citation_ids_valid": true
+      },
+      {
+        "query": "impeller vapor pressure cavitation",
+        "relevant": [
+          "pump"
+        ],
+        "retrieved": [
+          "pump",
+          "concrete",
+          "battery"
+        ],
+        "recall": 1.0,
+        "precision": 0.3333333333333333,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "hit": 1,
+        "latency_ms": 1.4851990003990068,
+        "extractive_citation_ids_valid": true
+      },
+      {
+        "query": "sunlight electrical conversion solar modules",
+        "relevant": [
+          "solar"
+        ],
+        "retrieved": [
+          "solar",
+          "battery",
+          "rag"
+        ],
+        "recall": 1.0,
+        "precision": 0.3333333333333333,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "hit": 1,
+        "latency_ms": 0.2413219999652938,
+        "extractive_citation_ids_valid": true
+      },
+      {
+        "query": "energy generation wind and photovoltaic",
+        "relevant": [
+          "solar",
+          "wind"
+        ],
+        "retrieved": [
+          "robot",
+          "wind",
+          "rag"
+        ],
+        "recall": 0.5,
+        "precision": 0.3333333333333333,
+        "mrr": 0.5,
+        "ndcg": 0.38685280723454163,
+        "hit": 1,
+        "latency_ms": 15.423111000018253,
+        "extractive_citation_ids_valid": true
+      },
+      {
+        "query": "Kalman and sensor fusion for localization and battery",
+        "relevant": [
+          "battery",
+          "robot"
+        ],
+        "retrieved": [
+          "robot",
+          "battery",
+          "rag"
+        ],
+        "recall": 1.0,
+        "precision": 0.6666666666666666,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "hit": 1,
+        "latency_ms": 2.602779999961058,
+        "extractive_citation_ids_valid": true
+      }
+    ],
+    "bm25": [
+      {
+        "query": "pitch control blade angle",
+        "relevant": [
+          "wind"
+        ],
+        "retrieved": [
+          "wind"
+        ],
+        "recall": 1.0,
+        "precision": 0.3333333333333333,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "hit": 1,
+        "latency_ms": 0.06361900022966438,
+        "extractive_citation_ids_valid": true
+      },
+      {
+        "query": "magnetic map GPS denied localization",
+        "relevant": [
+          "robot"
+        ],
+        "retrieved": [
+          "robot"
+        ],
+        "recall": 1.0,
+        "precision": 0.3333333333333333,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "hit": 1,
+        "latency_ms": 0.0357459998667764,
+        "extractive_citation_ids_valid": true
+      },
+      {
+        "query": "estimate battery charge with Kalman filter",
+        "relevant": [
+          "battery"
+        ],
+        "retrieved": [
+          "battery"
+        ],
+        "recall": 1.0,
+        "precision": 0.3333333333333333,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "hit": 1,
+        "latency_ms": 0.03337300040584523,
+        "extractive_citation_ids_valid": true
+      },
+      {
+        "query": "suspended particles water turbidity",
+        "relevant": [
+          "water"
+        ],
+        "retrieved": [
+          "water"
+        ],
+        "recall": 1.0,
+        "precision": 0.3333333333333333,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "hit": 1,
+        "latency_ms": 0.02273299969601794,
+        "extractive_citation_ids_valid": true
+      },
+      {
+        "query": "count cars across a virtual line",
+        "relevant": [
+          "traffic"
+        ],
+        "retrieved": [
+          "traffic",
+          "pump",
+          "clip"
+        ],
+        "recall": 1.0,
+        "precision": 0.3333333333333333,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "hit": 1,
+        "latency_ms": 0.03285200000391342,
+        "extractive_citation_ids_valid": true
+      },
+      {
+        "query": "GROUP BY and tables",
+        "relevant": [
+          "sql"
+        ],
+        "retrieved": [
+          "sql",
+          "pump",
+          "water"
+        ],
+        "recall": 1.0,
+        "precision": 0.3333333333333333,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "hit": 1,
+        "latency_ms": 0.05983100027151522,
+        "extractive_citation_ids_valid": true
+      },
+      {
+        "query": "grounded language model answer with evidence citations",
+        "relevant": [
+          "rag"
+        ],
+        "retrieved": [
+          "rag",
+          "clip"
+        ],
+        "recall": 1.0,
+        "precision": 0.3333333333333333,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "hit": 1,
+        "latency_ms": 0.030186000003595836,
+        "extractive_citation_ids_valid": true
+      },
+      {
+        "query": "contrastive matching captions and pictures",
+        "relevant": [
+          "clip"
+        ],
+        "retrieved": [
+          "clip",
+          "bm25",
+          "water"
+        ],
+        "recall": 1.0,
+        "precision": 0.3333333333333333,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "hit": 1,
+        "latency_ms": 0.03754999988814234,
+        "extractive_citation_ids_valid": true
+      },
+      {
+        "query": "rare term frequency length normalization",
+        "relevant": [
+          "bm25"
+        ],
+        "retrieved": [
+          "bm25"
+        ],
+        "recall": 1.0,
+        "precision": 0.3333333333333333,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "hit": 1,
+        "latency_ms": 0.04681699965658481,
+        "extractive_citation_ids_valid": true
+      },
+      {
+        "query": "embodied emissions cement material",
+        "relevant": [
+          "concrete"
+        ],
+        "retrieved": [
+          "concrete"
+        ],
+        "recall": 1.0,
+        "precision": 0.3333333333333333,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "hit": 1,
+        "latency_ms": 5.191945000206033,
+        "extractive_citation_ids_valid": true
+      },
+      {
+        "query": "impeller vapor pressure cavitation",
+        "relevant": [
+          "pump"
+        ],
+        "retrieved": [
+          "pump"
+        ],
+        "recall": 1.0,
+        "precision": 0.3333333333333333,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "hit": 1,
+        "latency_ms": 2.6801950002663943,
+        "extractive_citation_ids_valid": true
+      },
+      {
+        "query": "sunlight electrical conversion solar modules",
+        "relevant": [
+          "solar"
+        ],
+        "retrieved": [
+          "solar",
+          "battery"
+        ],
+        "recall": 1.0,
+        "precision": 0.3333333333333333,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "hit": 1,
+        "latency_ms": 0.050443999953131424,
+        "extractive_citation_ids_valid": true
+      },
+      {
+        "query": "energy generation wind and photovoltaic",
+        "relevant": [
+          "solar",
+          "wind"
+        ],
+        "retrieved": [
+          "wind",
+          "rag",
+          "solar"
+        ],
+        "recall": 1.0,
+        "precision": 0.6666666666666666,
+        "mrr": 1.0,
+        "ndcg": 0.9197207891481876,
+        "hit": 1,
+        "latency_ms": 0.19540599987522,
+        "extractive_citation_ids_valid": true
+      },
+      {
+        "query": "Kalman and sensor fusion for localization and battery",
+        "relevant": [
+          "battery",
+          "robot"
+        ],
+        "retrieved": [
+          "robot",
+          "battery",
+          "water"
+        ],
+        "recall": 1.0,
+        "precision": 0.6666666666666666,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "hit": 1,
+        "latency_ms": 0.46462899990729056,
+        "extractive_citation_ids_valid": true
+      }
+    ],
+    "hybrid": [
+      {
+        "query": "pitch control blade angle",
+        "relevant": [
+          "wind"
+        ],
+        "retrieved": [
+          "wind",
+          "rag",
+          "robot"
+        ],
+        "recall": 1.0,
+        "precision": 0.3333333333333333,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "hit": 1,
+        "latency_ms": 0.2251209998576087,
+        "extractive_citation_ids_valid": true
+      },
+      {
+        "query": "magnetic map GPS denied localization",
+        "relevant": [
+          "robot"
+        ],
+        "retrieved": [
+          "robot",
+          "concrete",
+          "solar"
+        ],
+        "recall": 1.0,
+        "precision": 0.3333333333333333,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "hit": 1,
+        "latency_ms": 20.443184000214387,
+        "extractive_citation_ids_valid": true
+      },
+      {
+        "query": "estimate battery charge with Kalman filter",
+        "relevant": [
+          "battery"
+        ],
+        "retrieved": [
+          "battery",
+          "bm25",
+          "concrete"
+        ],
+        "recall": 1.0,
+        "precision": 0.3333333333333333,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "hit": 1,
+        "latency_ms": 0.1287310001316655,
+        "extractive_citation_ids_valid": true
+      },
+      {
+        "query": "suspended particles water turbidity",
+        "relevant": [
+          "water"
+        ],
+        "retrieved": [
+          "water",
+          "solar",
+          "traffic"
+        ],
+        "recall": 1.0,
+        "precision": 0.3333333333333333,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "hit": 1,
+        "latency_ms": 0.10036799994850298,
+        "extractive_citation_ids_valid": true
+      },
+      {
+        "query": "count cars across a virtual line",
+        "relevant": [
+          "traffic"
+        ],
+        "retrieved": [
+          "traffic",
+          "clip",
+          "pump"
+        ],
+        "recall": 1.0,
+        "precision": 0.3333333333333333,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "hit": 1,
+        "latency_ms": 0.11346300016157329,
+        "extractive_citation_ids_valid": true
+      },
+      {
+        "query": "GROUP BY and tables",
+        "relevant": [
+          "sql"
+        ],
+        "retrieved": [
+          "sql",
+          "bm25",
+          "water"
+        ],
+        "recall": 1.0,
+        "precision": 0.3333333333333333,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "hit": 1,
+        "latency_ms": 0.15507000034631346,
+        "extractive_citation_ids_valid": true
+      },
+      {
+        "query": "grounded language model answer with evidence citations",
+        "relevant": [
+          "rag"
+        ],
+        "retrieved": [
+          "rag",
+          "clip",
+          "concrete"
+        ],
+        "recall": 1.0,
+        "precision": 0.3333333333333333,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "hit": 1,
+        "latency_ms": 0.1783739999154932,
+        "extractive_citation_ids_valid": true
+      },
+      {
+        "query": "contrastive matching captions and pictures",
+        "relevant": [
+          "clip"
+        ],
+        "retrieved": [
+          "clip",
+          "water",
+          "bm25"
+        ],
+        "recall": 1.0,
+        "precision": 0.3333333333333333,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "hit": 1,
+        "latency_ms": 0.13722699986828957,
+        "extractive_citation_ids_valid": true
+      },
+      {
+        "query": "rare term frequency length normalization",
+        "relevant": [
+          "bm25"
+        ],
+        "retrieved": [
+          "bm25",
+          "battery",
+          "rag"
+        ],
+        "recall": 1.0,
+        "precision": 0.3333333333333333,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "hit": 1,
+        "latency_ms": 9.194706000016595,
+        "extractive_citation_ids_valid": true
+      },
+      {
+        "query": "embodied emissions cement material",
+        "relevant": [
+          "concrete"
+        ],
+        "retrieved": [
+          "concrete",
+          "robot",
+          "battery"
+        ],
+        "recall": 1.0,
+        "precision": 0.3333333333333333,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "hit": 1,
+        "latency_ms": 3.171404000113398,
+        "extractive_citation_ids_valid": true
+      },
+      {
+        "query": "impeller vapor pressure cavitation",
+        "relevant": [
+          "pump"
+        ],
+        "retrieved": [
+          "pump",
+          "concrete",
+          "battery"
+        ],
+        "recall": 1.0,
+        "precision": 0.3333333333333333,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "hit": 1,
+        "latency_ms": 3.1932730003063625,
+        "extractive_citation_ids_valid": true
+      },
+      {
+        "query": "sunlight electrical conversion solar modules",
+        "relevant": [
+          "solar"
+        ],
+        "retrieved": [
+          "solar",
+          "battery",
+          "rag"
+        ],
+        "recall": 1.0,
+        "precision": 0.3333333333333333,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "hit": 1,
+        "latency_ms": 0.12273999982426176,
+        "extractive_citation_ids_valid": true
+      },
+      {
+        "query": "energy generation wind and photovoltaic",
+        "relevant": [
+          "solar",
+          "wind"
+        ],
+        "retrieved": [
+          "wind",
+          "rag",
+          "solar"
+        ],
+        "recall": 1.0,
+        "precision": 0.6666666666666666,
+        "mrr": 1.0,
+        "ndcg": 0.9197207891481876,
+        "hit": 1,
+        "latency_ms": 0.16900599985092413,
+        "extractive_citation_ids_valid": true
+      },
+      {
+        "query": "Kalman and sensor fusion for localization and battery",
+        "relevant": [
+          "battery",
+          "robot"
+        ],
+        "retrieved": [
+          "robot",
+          "battery",
+          "concrete"
+        ],
+        "recall": 1.0,
+        "precision": 0.6666666666666666,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "hit": 1,
+        "latency_ms": 5.516040999737015,
+        "extractive_citation_ids_valid": true
+      }
+    ]
+  }
+}

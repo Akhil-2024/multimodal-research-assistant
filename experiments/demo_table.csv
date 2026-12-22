@@ -1,0 +1,5 @@
+facility,equipment,metric,value,unit
+North,Boiler,particulate emissions,18,mg/Nm3
+South,Boiler,particulate emissions,25,mg/Nm3
+North,Turbine,power,500,kW
+West,Pump,flow,40,m3/h
